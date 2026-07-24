@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한국 전통문화 아바타 여행 (K-Traveler)</title>
+  <!-- SEO Tags -->
+  <meta name="description" content="한국 전통문화와 한옥, 아바타를 경험하는 가상 여행 서비스 K-Traveler. 나만의 한옥 방을 꾸미고 전국 전통 유적지를 탐색하며 여권에 스탬프를 찍어보세요.">
+  <meta name="keywords" content="한국, 전통문화, 아바타, 한옥, 엽전, 청자, 나전칠기, 한복, 여행, 여권">
+  <meta name="author" content="K-Traveler Team">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;500;700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Fullscreen Traditional Pattern Patterned Background for Desktop -->
+  <div class="desktop-bg"></div>
+
+  <div class="app-container">
+    <!-- 1. Top Header -->
+    <header class="top-header">
+      <!-- Notification Icon with Badge -->
+      <button class="header-btn" id="btn-notifications" aria-label="알림 확인">
+        <i class="fa-solid fa-bell"></i>
+        <span class="badge" id="badge-notifications">3</span>
+      </button>
+
+      <!-- Message Icon with Badge -->
+      <button class="header-btn message-btn" id="btn-messages" aria-label="메시지 확인">
+        <i class="fa-solid fa-envelope"></i>
+        <span>메시지</span>
+        <span class="badge-count" id="badge-messages">1</span>
+      </button>
+
+      <div class="flex-spacer"></div>
+
+      <!-- Passport Profile Card -->
+      <div class="passport-profile" id="btn-profile-card">
+        <div class="passport-icon">
+          <i class="fa-solid fa-passport"></i>
+        </div>
+        <div class="passport-text">
+          <span class="passport-label">여권</span>
+          <span class="passport-name" id="display-username">김철수</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Currency Bar -->
+    <section class="currency-bar-container">
+      <div class="currency-bar">
+        <div class="currency-item coin" title="엽전 (전통 주화)">
+          <span class="currency-symbol">🪙</span>
+          <span class="currency-label">엽전:</span>
+          <span class="currency-value" id="val-coins">1,500</span>
+        </div>
+        <div class="currency-divider"></div>
+        <div class="currency-item gem" title="보석 (진귀한 원석)">
+          <span class="currency-symbol">💎</span>
+          <span class="currency-label">보석:</span>
+          <span class="currency-value" id="val-gems">50</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Screen Views (Switchable) -->
+    <main class="main-content">
+      
+      <!-- SCREEN 1: My Room (내방) - Active by default -->
+      <section class="screen active" id="screen-myroom">
+        <div class="hanok-canvas" id="room-canvas">
+          <!-- Theme Toggle Button -->
+          <button class="theme-toggle-btn" id="btn-toggle-theme" title="방 테마 변경">
+            <i class="fa-solid fa-palette"></i> 테마 변경
+          </button>
+          <!-- Shop Button -->
+          <button class="theme-toggle-btn shop-btn" id="btn-open-shop" title="보물 상점 열기">
+            <i class="fa-solid fa-store"></i> 보물 상점
+          </button>
+          <!-- Traditional Hanok Roof Ceiling Structures -->
+          <div class="hanok-ceiling">
+            <div class="beam-support"></div>
+            <div class="main-beam"></div>
+            <div class="beam-details">
+              <div class="beam-line"></div>
+              <div class="beam-line"></div>
+              <div class="beam-line"></div>
+              <div class="beam-line"></div>
+              <div class="beam-line"></div>
+            </div>
+          </div>
+
+          <!-- Room Columns (Left & Right Wooden Pillars) -->
+          <div class="hanok-pillar pillar-left"></div>
+          <div class="hanok-pillar pillar-right"></div>
+
+          <!-- Traditional Window (한지 격자문) -->
+          <div class="hanok-window-container">
+            <div class="window-view-bg">
+              <!-- Animated clouds or mountain silhouette behind the paper -->
+              <div class="mountain-silhouette"></div>
+              <div class="sun-silhouette"></div>
+            </div>
+            <div class="hanok-window-grid">
+              <div class="grid-vertical"></div>
+              <div class="grid-vertical"></div>
+              <div class="grid-horizontal"></div>
+              <div class="grid-horizontal"></div>
+              <div class="grid-horizontal"></div>
+            </div>
+          </div>
+
+          <!-- Left Interactive Furniture: 주칠 나전가구 (Red Mother-of-pearl Chest) -->
+          <div class="furniture-container furn-left" id="furn-chest">
+            <div class="furniture-svg-wrapper">
+              <!-- SVG for Red Traditional Chest -->
+              <svg viewBox="0 0 100 120" class="furniture-svg">
+                <!-- Cabinet Body (Red Lacquered Wood) -->
+                <rect x="10" y="20" width="80" height="90" rx="4" fill="url(#red-wood-grad)" stroke="#4A1505" stroke-width="2.5"/>
+                <!-- Top Header Panel -->
+                <rect x="10" y="20" width="80" height="15" fill="#5C1000" stroke="#4A1505" stroke-width="1.5"/>
+                <!-- Cabinet Base Stand (Legs) -->
+                <path d="M12,110 L15,116 L25,116 L28,110 L72,110 L75,116 L85,116 L88,110 Z" fill="#2E0E05" stroke="#1A0702" stroke-width="1.5"/>
+                
+                <!-- Drawer Division Lines -->
+                <line x1="10" y1="52" x2="90" y2="52" stroke="#4A1505" stroke-width="2"/>
+                <line x1="10" y1="82" x2="90" y2="82" stroke="#4A1505" stroke-width="2"/>
+                <line x1="50" y1="52" x2="50" y2="82" stroke="#4A1505" stroke-width="1.5"/>
+
+                <!-- Mother-of-Pearl (자개) Inlays (Butterfly/Flower/Cloud Shapes) -->
+                <!-- Butterfly Top -->
+                <path d="M43,27 L47,24 L45,28 L49,29 L46,31 L42,28 Z" fill="#E0F7FA" opacity="0.95"/>
+                <path d="M57,27 L53,24 L55,28 L51,29 L54,31 L58,28 Z" fill="#E0F7FA" opacity="0.95"/>
+                <circle cx="50" cy="28" r="1.5" fill="#FFE082"/>
+
+                <!-- Left Panel Inlays (Crane/Cloud) -->
+                <path d="M20,62 C23,60 27,62 30,60 C28,64 25,66 22,66 Z" fill="#E0F7FA" opacity="0.9"/>
+                <path d="M22,72 L32,68 L28,74 Z" fill="#B2DFDB" opacity="0.95"/>
+                
+                <!-- Right Panel Inlays -->
+                <path d="M78,62 C75,60 71,62 68,60 C70,64 73,66 76,66 Z" fill="#E0F7FA" opacity="0.9"/>
+                <path d="M76,72 L66,68 L70,74 Z" fill="#B2DFDB" opacity="0.95"/>
+
+                <!-- Bottom Drawer Inlays (Waves and Flora) -->
+                <path d="M20,95 Q35,90 50,95 Q65,90 80,95 L80,99 Q65,95 50,99 Q35,95 20,99 Z" fill="#E0F7FA" opacity="0.8"/>
+                <circle cx="50" cy="94" r="2.5" fill="#FFF"/>
+
+                <!-- Brass Handles and Locks (Golden) -->
+                <!-- Top Center Lock -->
+                <circle cx="50" cy="28" r="4.5" fill="#FFD700" stroke="#B8860B" stroke-width="1"/>
+                <path d="M49,28 L51,28 L51,35 L49,35 Z" fill="#FFD700" stroke="#B8860B" stroke-width="0.8"/>
+                <!-- Drawer Handles (Left & Right Mid) -->
+                <circle cx="28" cy="67" r="3.5" fill="#FFD700" stroke="#B8860B" stroke-width="0.8"/>
+                <path d="M28,67 C28,71 31,71 31,67" fill="none" stroke="#B8860B" stroke-width="1.5"/>
+                <circle cx="72" cy="67" r="3.5" fill="#FFD700" stroke="#B8860B" stroke-width="0.8"/>
+                <path d="M72,67 C72,71 75,71 75,67" fill="none" stroke="#B8860B" stroke-width="1.5"/>
+                <!-- Bottom Drawer Handle -->
+                <circle cx="50" cy="96" r="3.5" fill="#FFD700" stroke="#B8860B" stroke-width="0.8"/>
+                <path d="M48,96 L52,96 L52,102 L48,102 Z" fill="#FFD700" stroke="#B8860B" stroke-width="0.8"/>
+
+                <!-- Definitions of Gradients -->
+                <defs>
+                  <linearGradient id="red-wood-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#C0392B" />
+                    <stop offset="50%" stop-color="#962D22" />
+                    <stop offset="100%" stop-color="#641E16" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="furniture-label">주칠 나전가구</span>
+          </div>
+
+          <!-- Right Interactive Furniture: 비색 청자 (Celadon Vase) -->
+          <div class="furniture-container furn-right" id="furn-celadon">
+            <div class="furniture-svg-wrapper">
+              <!-- SVG for Goryeo Celadon Vase -->
+              <svg viewBox="0 0 100 120" class="furniture-svg">
+                <!-- Celadon shadow/glow -->
+                <ellipse cx="50" cy="108" rx="20" ry="5" fill="rgba(0,0,0,0.15)"/>
+                <!-- Neck & Rim -->
+                <ellipse cx="50" cy="18" rx="10" ry="3.5" fill="#B2DFDB" stroke="#5E9687" stroke-width="1.5"/>
+                <path d="M40,18 C40,25 45,28 45,34 L55,34 C55,28 60,25 60,18 Z" fill="url(#celadon-grad)" stroke="#5E9687" stroke-width="1.5"/>
+                
+                <!-- Main Body (Bulbous top, tapered bottom - Maebyeong shape) -->
+                <path d="M45,34 C30,38 20,52 20,68 C20,88 34,106 42,108 L58,108 C66,106 80,88 80,68 C80,52 70,38 55,34 Z" fill="url(#celadon-grad)" stroke="#5E9687" stroke-width="1.8"/>
+                
+                <!-- Rim Details -->
+                <ellipse cx="50" cy="18" rx="8" ry="2" fill="#E0F2F1"/>
+
+                <!-- Inlaid White & Black Crane/Cloud Motifs (상감청자 학구름무늬) -->
+                <!-- Cloud 1 -->
+                <path d="M32,48 Q35,46 38,48 Q40,45 43,47 Q40,51 32,48 Z" fill="#FFFFFF" opacity="0.8"/>
+                <!-- Crane 1 (Flying) -->
+                <path d="M36,58 C38,58 40,57 41,55 C42,57 43,59 41,60 C38,62 37,60 36,58 Z" fill="#FFFFFF" opacity="0.9"/>
+                <line x1="41" y1="55" x2="45" y2="53" stroke="#263238" stroke-width="0.8"/> <!-- Head -->
+                <line x1="38" y1="58" x2="33" y2="64" stroke="#263238" stroke-width="0.6"/> <!-- Legs -->
+                <path d="M40,54 L44,48 L39,53 Z" fill="#FFFFFF" opacity="0.9"/> <!-- Wings -->
+
+                <!-- Cloud 2 -->
+                <path d="M60,78 Q63,76 66,78 Q68,75 71,77 Q68,81 60,78 Z" fill="#FFFFFF" opacity="0.8"/>
+                <!-- Crane 2 -->
+                <path d="M58,68 C59,66 61,66 63,67 C64,65 66,66 65,68 C63,70 61,70 58,68 Z" fill="#FFFFFF" opacity="0.9"/>
+                <line x1="63" y1="67" x2="68" y2="67" stroke="#263238" stroke-width="0.8"/>
+                <line x1="59" y1="68" x2="55" y2="72" stroke="#263238" stroke-width="0.6"/>
+                <path d="M61,66 L64,60 L60,65 Z" fill="#FFFFFF" opacity="0.9"/>
+
+                <!-- Bottom Pattern band -->
+                <path d="M42,108 Q50,105 58,108 L56,104 Q50,102 44,104 Z" fill="#4DB6AC" opacity="0.5"/>
+
+                <!-- Glossy Highlight Highlight -->
+                <path d="M25,60 C23,68 28,82 32,88" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+
+                <!-- Definitions -->
+                <defs>
+                  <linearGradient id="celadon-grad" x1="20%" y1="0%" x2="80%" y2="100%">
+                    <stop offset="0%" stop-color="#B2DFDB" />
+                    <stop offset="40%" stop-color="#80CBC4" />
+                    <stop offset="80%" stop-color="#4DB6AC" />
+                    <stop offset="100%" stop-color="#26A69A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="furniture-label">비색 청자</span>
+          </div>
+
+          <!-- Center Stage: Wooden Veranda Platform (툇마루/평상) & Avatar -->
+          <div class="center-stage">
+            
+            <!-- Traditional Avatar Representation -->
+            <div class="avatar-container" id="avatar-clickable" title="아바타를 클릭해 한복 옷을 바꿔입어 보세요!">
+              <div class="avatar-inner">
+                <!-- Hair Accessories / Hairpin (비녀 & gache) -->
+                <div class="avatar-hair-deco">
+                  <div class="hair-pin-stick"></div>
+                  <div class="hair-pin-head"></div>
+                  <div class="gache-braid"></div>
+                </div>
+
+                <!-- Avatar Head / Hair -->
+                <div class="avatar-head">
+                  <div class="avatar-hair"></div>
+                  <div class="avatar-face">
+                    <div class="avatar-eyebrows">
+                      <span></span><span></span>
+                    </div>
+                    <div class="avatar-eyes">
+                      <span class="eye-left"><span class="pupil"></span></span>
+                      <span class="eye-right"><span class="pupil"></span></span>
+                    </div>
+                    <div class="avatar-cheeks">
+                      <span class="blush-l"></span><span class="blush-r"></span>
+                    </div>
+                    <div class="avatar-mouth"></div>
+                  </div>
+                </div>
+
+                <!-- Avatar Body / Hanbok Garments -->
+                <div class="avatar-body">
+                  <!-- Jeogori (붉은 저고리 / 노란 저고리 등) -->
+                  <div class="jeogori-jacket jeogori-red" id="avatar-jeogori">
+                    <div class="collar-white"></div>
+                    <div class="otgoreum-ribbon"></div>
+                    <div class="sleeve-left"></div>
+                    <div class="sleeve-right"></div>
+                  </div>
+                  <!-- Chima (남색 치마 / 분홍 치마 등) -->
+                  <div class="chima-skirt chima-navy" id="avatar-chima">
+                    <div class="dangui-panel"></div>
+                    <div class="skirt-pattern"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="avatar-shadow"></div>
+              <div class="avatar-interaction-bubble">
+                <span>한복 갈아입기! 👗</span>
+              </div>
+            </div>
+
+            <!-- Wooden Veranda Podium (툇마루 평상) -->
+            <div class="wood-podium">
+              <div class="podium-top"></div>
+              <div class="podium-front"></div>
+              <div class="podium-shadow"></div>
+            </div>
+
+          </div>
+
+          <!-- Displayed Souvenir Items -->
+          <div class="displayed-item item-pocket" id="display-item-pocket" style="display: none;" title="화려한 귀주머니 (클릭하여 확인)">
+            <img src="traditional_pocket.jpg" alt="귀주머니">
+          </div>
+          <div class="displayed-item item-cup" id="display-item-cup" style="display: none;" title="비색 청자 찻잔 (클릭하여 확인)">
+            <img src="traditional_cup.jpg" alt="청자 찻잔">
+          </div>
+
+          <!-- Help Hint Overlay inside room -->
+          <div class="canvas-help-hint">
+            <i class="fa-solid fa-circle-info"></i> 가구와 아바타를 터치해보세요
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Travel Map (맵) - Hidden by default -->
+      <section class="screen" id="screen-map">
+        <div class="screen-header">
+          <h2>전국 전통 여행 맵</h2>
+          <p>엽전을 소모하여 역사 유적지로 여행하고 스탬프를 획득하세요.</p>
+        </div>
+
+        <div class="map-container">
+          <!-- Stylized Korea Map Canvas Background -->
+          <div class="korea-map-art">
+            <!-- Map Grid/Lines -->
+            <div class="map-grid-line"></div>
+            
+            <!-- Travel Destination Markers -->
+            <!-- Destination 1: Seoul Palace -->
+            <div class="map-marker seoul-palace" data-dest="seoul_palace">
+              <div class="marker-pin">
+                <svg viewBox="0 0 16 16" width="22" height="22" class="pixel-icon">
+                  <rect x="3" y="2" width="10" height="2" fill="#2C3E50"/>
+                  <rect x="2" y="4" width="12" height="2" fill="#2C3E50"/>
+                  <rect x="4" y="6" width="8" height="1" fill="#27AE60"/>
+                  <rect x="4" y="7" width="8" height="6" fill="#C0392B"/>
+                  <rect x="7" y="9" width="2" height="4" fill="#1A1A1A"/>
+                  <rect x="1" y="13" width="14" height="2" fill="#95A5A6"/>
+                </svg>
+              </div>
+              <div class="marker-info">
+                <span class="marker-title">서울 경복궁</span>
+                <span class="marker-cost">🪙 200</span>
+              </div>
+            </div>
+
+            <!-- Destination 2: Seoul Tower -->
+            <div class="map-marker seoul-tower" data-dest="seoul_tower">
+              <div class="marker-pin">
+                <svg viewBox="0 0 16 16" width="22" height="22" class="pixel-icon">
+                  <rect x="7" y="0" width="2" height="4" fill="#7F8C8D"/>
+                  <rect x="7" y="1" width="2" height="1" fill="#E74C3C"/>
+                  <rect x="5" y="4" width="6" height="3" fill="#34495E"/>
+                  <rect x="6" y="5" width="4" height="1" fill="#5DADE2"/>
+                  <rect x="7" y="7" width="2" height="1" fill="#BDC3C7"/>
+                  <rect x="6" y="8" width="4" height="5" fill="#ECF0F1"/>
+                  <rect x="4" y="13" width="8" height="2" fill="#7F8C8D"/>
+                </svg>
+              </div>
+              <div class="marker-info">
+                <span class="marker-title">서울 N서울타워</span>
+                <span class="marker-cost">🪙 300</span>
+              </div>
+            </div>
+
+            <!-- Destination 3: Busan Village -->
+            <div class="map-marker busan-village" data-dest="busan_village">
+              <div class="marker-pin">
+                <svg viewBox="0 0 16 16" width="22" height="22" class="pixel-icon">
+                  <rect x="2" y="2" width="6" height="5" fill="#F1C40F"/>
+                  <rect x="1" y="1" width="8" height="1" fill="#D68910"/>
+                  <rect x="4" y="4" width="2" height="2" fill="#34495E"/>
+                  <rect x="8" y="4" width="6" height="6" fill="#3498DB"/>
+                  <rect x="7" y="3" width="8" height="1" fill="#21618C"/>
+                  <rect x="10" y="6" width="2" height="2" fill="#FCF3CF"/>
+                  <rect x="3" y="8" width="6" height="7" fill="#E91E63"/>
+                  <rect x="2" y="7" width="8" height="1" fill="#AD1457"/>
+                  <rect x="5" y="10" width="2" height="3" fill="#EAFAF1"/>
+                </svg>
+              </div>
+              <div class="marker-info">
+                <span class="marker-title">부산 감천마을</span>
+                <span class="marker-cost">🪙 400</span>
+              </div>
+            </div>
+
+            <!-- Destination 4: Busan Beach -->
+            <div class="map-marker busan-beach" data-dest="busan_beach">
+              <div class="marker-pin">
+                <svg viewBox="0 0 16 16" width="22" height="22" class="pixel-icon">
+                  <rect x="12" y="1" width="3" height="3" fill="#F1C40F"/>
+                  <rect x="0" y="11" width="16" height="5" fill="#2874A6"/>
+                  <rect x="0" y="11" width="4" height="1" fill="#AED6F1"/>
+                  <rect x="8" y="12" width="5" height="1" fill="#AED6F1"/>
+                  <rect x="4" y="5" width="6" height="2" fill="#E74C3C"/>
+                  <rect x="5" y="5" width="2" height="2" fill="#ECF0F1"/>
+                  <rect x="8" y="5" width="1" height="2" fill="#ECF0F1"/>
+                  <rect x="6" y="7" width="1" height="5" fill="#7F8C8D"/>
+                </svg>
+              </div>
+              <div class="marker-info">
+                <span class="marker-title">부산 해운대</span>
+                <span class="marker-cost">🪙 500</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Travel Action Box -->
+        <div class="travel-action-box">
+          <p id="travel-prompt-text">여행할 유적지를 지도의 마커에서 선택해주세요.</p>
+          <button class="btn-primary disabled" id="btn-start-travel">여행 떠나기 (선택 안 함)</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Passport (탐색 여권) - Hidden by default -->
+      <section class="screen" id="screen-passport">
+        <div class="screen-header">
+          <h2>탐색 여권 (Passport)</h2>
+          <p>획득한 한옥 유적지 스탬프와 아바타 신분을 확인해보세요.</p>
+        </div>
+
+        <div class="passport-document">
+          <div class="passport-inner-card">
+            <!-- Left Side: Identity -->
+            <div class="passport-photo-section">
+              <div class="passport-photo-frame">
+                <!-- Mini Avatar Preview -->
+                <div class="mini-avatar-preview">
+                  <div class="mini-face">👸🏻</div>
+                  <div class="mini-clothes">👘</div>
+                </div>
+              </div>
+              <div class="passport-identity-details">
+                <div class="id-row">
+                  <span class="id-lbl">성명 (Name)</span>
+                  <span class="id-val" id="pass-username">김철수</span>
+                </div>
+                <div class="id-row">
+                  <span class="id-lbl">신분 (Class)</span>
+                  <span class="id-val highlighted" id="pass-userclass">초보 방랑자</span>
+                </div>
+                <div class="id-row">
+                  <span class="id-lbl">발급처 (Issuer)</span>
+                  <span class="id-val">대한민국 (Republic of Korea)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="passport-card-divider"></div>
+
+            <!-- Right Side: Stamp Book -->
+            <div class="passport-stamps-section">
+              <h3>여행 스탬프 (Stamps)</h3>
+              <div class="stamps-grid">
+                
+                <!-- Seoul Palace Stamp -->
+                <div class="stamp-item locked" id="stamp-seoul-palace">
+                  <div class="stamp-circle">
+                    <span class="stamp-icon">🏯</span>
+                    <span class="stamp-name">서울 경복궁</span>
+                  </div>
+                  <span class="stamp-status">미발급</span>
+                </div>
+
+                <!-- Seoul Tower Stamp -->
+                <div class="stamp-item locked" id="stamp-seoul-tower">
+                  <div class="stamp-circle">
+                    <span class="stamp-icon">🗼</span>
+                    <span class="stamp-name">서울 N타워</span>
+                  </div>
+                  <span class="stamp-status">미발급</span>
+                </div>
+
+                <!-- Busan Village Stamp -->
+                <div class="stamp-item locked" id="stamp-busan-village">
+                  <div class="stamp-circle">
+                    <span class="stamp-icon">🏡</span>
+                    <span class="stamp-name">부산 감천마을</span>
+                  </div>
+                  <span class="stamp-status">미발급</span>
+                </div>
+
+                <!-- Busan Beach Stamp -->
+                <div class="stamp-item locked" id="stamp-busan-beach">
+                  <div class="stamp-circle">
+                    <span class="stamp-icon">🏖️</span>
+                    <span class="stamp-name">부산 해운대</span>
+                  </div>
+                  <span class="stamp-status">미발급</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Settings (설정) - Hidden by default -->
+      <section class="screen" id="screen-settings">
+        <div class="screen-header">
+          <h2>방랑자 설정</h2>
+          <p>여권 정보 수정 및 배경 소리를 조절합니다.</p>
+        </div>
+
+        <div class="settings-list">
+          <!-- Profile Edit -->
+          <div class="settings-group">
+            <h3><i class="fa-solid fa-user-edit"></i> 방랑자 여권 성명 변경</h3>
+            <div class="settings-row">
+              <input type="text" id="input-username" value="김철수" maxlength="6" aria-label="이름 입력">
+              <button class="btn-secondary" id="btn-save-username">저장</button>
+            </div>
+          </div>
+
+          <!-- Sound Options -->
+          <div class="settings-group">
+            <h3><i class="fa-solid fa-music"></i> 전통 음악 및 효과음</h3>
+            <div class="settings-row flex-between">
+              <span>국악 가야금 로파이 배경음</span>
+              <label class="switch-toggle">
+                <input type="checkbox" id="toggle-bgm" checked>
+                <span class="slider-round"></span>
+              </label>
+            </div>
+            <div class="settings-row flex-between">
+              <span>기기 진동 및 타건 효과음</span>
+              <label class="switch-toggle">
+                <input type="checkbox" id="toggle-sfx" checked>
+                <span class="slider-round"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Cheat / Reset Coins -->
+          <div class="settings-group">
+            <h3><i class="fa-solid fa-coins"></i> 국고 지원 (테스트용 재화 충전)</h3>
+            <div class="settings-row gap-8">
+              <button class="btn-primary-small" id="btn-cheat-coins">🪙 엽전 +500</button>
+              <button class="btn-primary-small" id="btn-cheat-gems">💎 보석 +10</button>
+            </div>
+          </div>
+
+          <!-- Clear Travel History -->
+          <div class="settings-group">
+            <h3><i class="fa-solid fa-trash-can"></i> 여권 기록 초기화</h3>
+            <div class="settings-row">
+              <button class="btn-danger" id="btn-reset-data">모든 여행 스탬프 및 데이터 초기화</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 4. Bottom Navigation Bar (4 tabs) -->
+    <nav class="bottom-nav">
+      <button class="nav-item" data-target="screen-map">
+        <i class="fa-solid fa-map"></i>
+        <span class="nav-label">맵</span>
+      </button>
+      <button class="nav-item active" data-target="screen-myroom">
+        <i class="fa-solid fa-house"></i>
+        <span class="nav-label">내방</span>
+      </button>
+      <button class="nav-item" data-target="screen-passport">
+        <i class="fa-solid fa-passport"></i>
+        <span class="nav-label">탐색 여권</span>
+      </button>
+      <button class="nav-item" data-target="screen-settings">
+        <i class="fa-solid fa-gear"></i>
+        <span class="nav-label">설정</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 5. Modal overlays -->
+  <!-- A. Reusable Dialogue Modal (e.g. notifications, messages, furniture descriptions) -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">알림</h3>
+        <button class="modal-close" id="btn-close-modal" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body-scroll">
+        <div class="modal-content" id="modal-content-body">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="btn-modal-confirm">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio elements for simulation -->
+  <audio id="audio-bgm" loop src="https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav" preload="auto"></audio> <!-- Mock water droplet or light sound if played -->
+  
+  <!-- JavaScript Controller -->
+  <script src="app.js"></script>
+</body>
+</html>
