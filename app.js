@@ -292,6 +292,86 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function openPassportModal() {
+    let stampsHtml = '';
+    const stampDests = [
+      { key: 'seoul_palace', name: '서울 경복궁', icon: '🏯' },
+      { key: 'seoul_tower', name: '서울 N타워', icon: '🗼' },
+      { key: 'busan_village', name: '부산 감천마을', icon: '🏡' },
+      { key: 'busan_beach', name: '부산 해운대', icon: '🏖️' }
+    ];
+
+    stampDests.forEach(dest => {
+      const unlocked = state.stamps[dest.key];
+      const stampClass = unlocked ? 'stamp-item unlocked' : 'stamp-item locked';
+      const statusText = unlocked ? '발급 완료' : '미발급';
+      const rotateStyle = unlocked ? 'transform: rotate(-8deg); opacity: 1; border-color: #8B2500; background-color: rgba(224, 76, 56, 0.05);' : 'opacity: 0.3;';
+
+      stampsHtml += `
+        <div class="${stampClass}" style="background-color: rgba(230, 214, 193, 0.25); border: 1.5px dashed var(--color-wood-accent); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
+          <div class="stamp-circle" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--color-text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.3s ease; ${rotateStyle}">
+            <span class="stamp-icon" style="font-size: 16px;">${dest.icon}</span>
+            <span class="stamp-name" style="font-size: 8px; font-weight: 800; text-align: center; margin-top: 1px;">${dest.name}</span>
+          </div>
+          <span class="stamp-status" style="font-size: 8px; font-weight: 700; color: ${unlocked ? '#8B2500' : 'var(--color-text-muted)'}; margin-top: 4px;">${statusText}</span>
+        </div>
+      `;
+    });
+
+    // Draw a pixel-art style mini avatar representation
+    let miniFace = '👸🏻';
+    let miniClothes = '👘';
+    if (state.avatarOutfit.jeogori === 'yellow' || state.avatarOutfit.jeogori === 'jeogori-yellow') {
+      miniFace = '👧🏻';
+      miniClothes = '👗';
+    } else if (state.avatarOutfit.jeogori === 'green' || state.avatarOutfit.jeogori === 'jeogori-green') {
+      miniFace = '👩🏻';
+      miniClothes = '👚';
+    }
+
+    const html = `
+      <div style="background-color: #3B5998; border: 2px solid #2B4378; border-radius: 18px; padding: 12px; box-shadow: var(--shadow-premium); text-align: left;">
+        <div style="background-color: var(--color-bg-paper); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 12px; border: 1px solid #D7CBB7;">
+          <!-- Identity -->
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <div style="width: 68px; height: 80px; background-color: #E2E8F0; border: 2px dashed var(--color-wood-accent); border-radius: 8px; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+              <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div class="mini-face" style="font-size: 22px;">${miniFace}</div>
+                <div class="mini-clothes" style="font-size: 26px; margin-top: -6px;">${miniClothes}</div>
+              </div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 8px; color: var(--color-text-muted); font-weight: 600; text-transform: uppercase;">성명 (Name)</span>
+                <span style="font-size: 12px; font-weight: 800; color: var(--color-wood-dark);">${state.username}</span>
+              </div>
+              <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 8px; color: var(--color-text-muted); font-weight: 600; text-transform: uppercase;">신분 (Class)</span>
+                <span style="font-size: 12px; font-weight: 800; color: var(--color-red-jeogori);">${state.userclass}</span>
+              </div>
+              <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 8px; color: var(--color-text-muted); font-weight: 600; text-transform: uppercase;">발급처 (Issuer)</span>
+                <span style="font-size: 12px; font-weight: 800; color: var(--color-wood-dark);">대한민국 (ROK)</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="height: 1.5px; background-image: linear-gradient(90deg, transparent, var(--color-wood-accent), transparent);"></div>
+
+          <!-- Stamp Book -->
+          <div>
+            <h3 style="font-family: var(--font-traditional); font-size: 12px; color: var(--color-wood-dark); margin-bottom: 8px; border-left: 3px solid var(--color-wood-accent); padding-left: 6px;">여행 스탬프 (Stamps)</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;">
+              ${stampsHtml}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    openModal('탐색 여권 (Passport) ✈️', html);
+  }
+
   // --- INITIALIZATION ---
   function init() {
     updateCurrencyUI();
@@ -309,7 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateProfileUI() {
     elUsername.textContent = state.username;
-    elPassUsername.textContent = state.username;
+    if (elPassUsername) elPassUsername.textContent = state.username;
     elInputUsername.value = state.username;
 
     // Check stamp counts to adjust user class
@@ -329,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (earnedCount === 4) {
       state.userclass = '팔도 영웅';
     }
-    elPassUserclass.textContent = state.userclass;
+    if (elPassUserclass) elPassUserclass.textContent = state.userclass;
   }
 
   function updateBadgesUI() {
@@ -434,9 +514,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // 2. Profile Card Shortcut click -> Passport screen
+    // 2. Profile Card Shortcut click -> Open Passport Modal
     elBtnProfileCard.addEventListener('click', () => {
-      switchScreen('screen-passport');
+      openPassportModal();
     });
 
     // Theme Toggle Button Click Handler
@@ -564,19 +644,21 @@ document.addEventListener('DOMContentLoaded', () => {
       elAvatarJeogori.className = 'jeogori-jacket ' + current.jeogori;
       elAvatarChima.className = 'chima-skirt ' + current.chima;
 
-      // Update Mini Passport Preview Emojis
+      // Update Mini Passport Preview Emojis if elements exist
       const miniFace = document.querySelector('.mini-face');
       const miniClothes = document.querySelector('.mini-clothes');
       
-      if (outfitIndex === 0) {
-        miniFace.textContent = '👸🏻';
-        miniClothes.textContent = '👘';
-      } else if (outfitIndex === 1) {
-        miniFace.textContent = '👧🏻';
-        miniClothes.textContent = '👗';
-      } else {
-        miniFace.textContent = '👩🏻';
-        miniClothes.textContent = '👚';
+      if (miniFace && miniClothes) {
+        if (outfitIndex === 0) {
+          miniFace.textContent = '👸🏻';
+          miniClothes.textContent = '👘';
+        } else if (outfitIndex === 1) {
+          miniFace.textContent = '👧🏻';
+          miniClothes.textContent = '👗';
+        } else {
+          miniFace.textContent = '👩🏻';
+          miniClothes.textContent = '👚';
+        }
       }
 
       // Play SFX
@@ -762,9 +844,11 @@ document.addEventListener('DOMContentLoaded', () => {
         elAvatarJeogori.className = 'jeogori-jacket jeogori-red';
         elAvatarChima.className = 'chima-skirt chima-navy';
 
-        // Reset Mini preview
-        document.querySelector('.mini-face').textContent = '👸🏻';
-        document.querySelector('.mini-clothes').textContent = '👘';
+        // Reset Mini preview if elements exist
+        const miniFaceReset = document.querySelector('.mini-face');
+        const miniClothesReset = document.querySelector('.mini-clothes');
+        if (miniFaceReset) miniFaceReset.textContent = '👸🏻';
+        if (miniClothesReset) miniClothesReset.textContent = '👘';
 
         updateCurrencyUI();
         updateProfileUI();

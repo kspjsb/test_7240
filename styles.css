@@ -459,7 +459,8 @@ body {
   right: 0;
   height: 38px;
   background-color: var(--color-wood-light);
-  border-bottom: 3.5px solid var(--color-wood-dark);
+  background-image: repeating-linear-gradient(0deg, #8C6D53, #8C6D53 6px, #755941 6px, #755941 8px);
+  border-bottom: 4px solid var(--color-wood-dark);
   z-index: 4;
 }
 
@@ -467,6 +468,7 @@ body {
   width: 100%;
   height: 8px;
   background-color: var(--color-wood-dark);
+  background-image: repeating-linear-gradient(90deg, #4A3728, #4A3728 8px, #2E1A0C 8px, #2E1A0C 10px);
   position: absolute;
   bottom: 0;
 }
@@ -479,7 +481,8 @@ body {
   width: 60px;
   height: 16px;
   background-color: var(--color-wood-dark);
-  border-radius: 0 0 10px 10px;
+  background-image: repeating-linear-gradient(0deg, #4A3728, #4A3728 4px, #2E1A0C 4px, #2E1A0C 6px);
+  border-radius: 0px;
 }
 
 .beam-details {
@@ -489,11 +492,10 @@ body {
 }
 
 .beam-line {
-  width: 5px;
+  width: 6px;
   height: 18px;
   background-color: var(--color-wood-dark);
   opacity: 0.45;
-  border-radius: 2px;
 }
 
 /* Room Side Pillars */
@@ -503,18 +505,19 @@ body {
   bottom: 0;
   width: 14px;
   background-color: var(--color-wood-dark);
+  background-image: repeating-linear-gradient(90deg, #4A3728, #4A3728 4px, #36281C 4px, #36281C 6px);
   z-index: 5;
-  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  box-shadow: 2px 0 0px rgba(0,0,0,0.15);
 }
 
 .pillar-left {
   left: 0;
-  border-right: 1px solid rgba(255,255,255,0.08);
+  border-right: 2px solid rgba(255,255,255,0.08);
 }
 
 .pillar-right {
   right: 0;
-  border-left: 1px solid rgba(0,0,0,0.15);
+  border-left: 2px solid rgba(0,0,0,0.15);
 }
 
 /* Hanok Window (한지 격자문) */
@@ -522,14 +525,14 @@ body {
   width: 220px;
   height: 180px;
   background-color: var(--color-bg-paper);
-  border: 3.5px solid var(--color-wood-light);
-  border-radius: 4px;
+  border: 4px solid var(--color-wood-light);
+  border-radius: 0px;
   position: absolute;
   top: 60px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1;
-  box-shadow: 0 6px 18px rgba(74, 55, 40, 0.1), inset 0 0 15px rgba(140, 109, 83, 0.1);
+  box-shadow: 4px 4px 0px rgba(74, 55, 40, 0.15), inset 0 0 15px rgba(140, 109, 83, 0.1);
   overflow: hidden;
 }
 
@@ -539,7 +542,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, #E0F2F1, #FAF6EE); /* Light morning sky tone */
+  background: linear-gradient(180deg, #E0F2F1, #FAF6EE);
   z-index: 1;
 }
 
@@ -561,7 +564,7 @@ body {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background-color: rgba(241, 196, 15, 0.15); /* Soft yellow sun shadow */
+  background-color: rgba(241, 196, 15, 0.15);
   filter: blur(1.5px);
 }
 
@@ -578,7 +581,7 @@ body {
 .grid-vertical {
   flex: 1;
   height: 100%;
-  border-right: 3px solid rgba(140, 109, 83, 0.85);
+  border-right: 4px solid rgba(140, 109, 83, 0.85);
 }
 
 .grid-vertical:last-child {
@@ -589,7 +592,7 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 4px;
   background-color: rgba(140, 109, 83, 0.85);
 }
 
@@ -682,10 +685,8 @@ body {
 
 .podium-top {
   height: 18px;
-  background: linear-gradient(90deg, #A07855, #BD9673, #A07855);
-  border: 2px solid var(--color-wood-dark);
-  border-radius: 6px;
-  box-shadow: inset 0 2px 4px rgba(255,255,255,0.15);
+  background: repeating-linear-gradient(90deg, #BD9673, #BD9673 8px, #A07855 8px, #A07855 10px);
+  border: 3px solid var(--color-wood-dark);
   position: relative;
   z-index: 2;
 }
@@ -694,16 +695,16 @@ body {
   content: '';
   position: absolute;
   top: 50%;
-  left: 10%;
-  right: 10%;
+  left: 2px;
+  right: 2px;
   height: 2px;
-  background-color: rgba(74, 55, 40, 0.35);
+  background-color: rgba(74, 55, 40, 0.45);
 }
 
 .podium-front {
   height: 12px;
   background-color: var(--color-wood-dark);
-  border-radius: 0 0 6px 6px;
+  background-image: repeating-linear-gradient(0deg, #4A3728, #4A3728 3px, #2E1A0C 3px, #2E1A0C 5px);
   margin: 0 4px;
   position: relative;
   z-index: 1;
@@ -711,18 +712,16 @@ body {
 
 .podium-shadow {
   position: absolute;
-  bottom: -8px;
-  left: -10px;
-  right: -10px;
-  height: 10px;
+  bottom: -6px;
+  left: -6px;
+  right: -6px;
+  height: 8px;
   background-color: rgba(0,0,0,0.25);
-  filter: blur(4px);
   z-index: 0;
-  border-radius: 50%;
 }
 
 
-/* Traditional Vector-Style Avatar Styles */
+/* Pixel Art Avatar Styles */
 .avatar-container {
   width: 130px;
   height: 160px;
@@ -737,7 +736,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  animation: breathing 3s ease-in-out infinite alternate;
+  animation: breathing-pixel 1.5s steps(1) infinite;
   transform-origin: bottom center;
 }
 
@@ -746,154 +745,44 @@ body {
   transform: translate(-50%, -10px) scale(1);
 }
 
-/* Hairpin & Gache braided hair styling */
-.avatar-hair-deco {
+/* Jjok Bun & Binyeo (쪽진머리 & 비녀) */
+.avatar-jjok-bun {
   position: absolute;
-  top: 15px;
+  bottom: 82px;
   left: 50%;
   transform: translateX(-50%);
-  width: 76px;
-  height: 35px;
-  z-index: 2;
+  width: 130px;
+  height: 48px;
+  z-index: 1; /* Positioned behind the head */
 }
 
-.hair-pin-stick {
-  position: absolute;
-  top: 12px;
-  left: -12px;
-  width: 90px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--color-gold), #FFEB3B, var(--color-gold));
-  border-radius: 2px;
-  transform: rotate(-3deg);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-}
-
-.hair-pin-head {
-  position: absolute;
-  top: 7px;
-  right: -18px;
-  width: 10px;
-  height: 10px;
-  background-color: var(--color-gold);
-  border-radius: 50%;
-  border: 1px solid #B8860B;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-}
-
-.gache-braid {
+.avatar-jjok-bun svg {
   width: 100%;
-  height: 22px;
-  background-color: #1A1A1A;
-  border-radius: 12px;
-  border: 2px solid #2D2D2D;
-  box-shadow: inset 0 2px 5px rgba(255,255,255,0.08);
+  height: 100%;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
 }
 
 /* Avatar Head Details */
 .avatar-head {
-  width: 52px;
-  height: 52px;
+  width: 104px;
+  height: 104px;
   position: relative;
-  margin-bottom: -4px;
+  margin-bottom: -16px;
   z-index: 3;
 }
 
-.avatar-hair {
-  position: absolute;
-  top: 0;
-  left: 0;
+.avatar-head svg {
   width: 100%;
-  height: 80%;
-  background-color: #1A1A1A;
-  border-radius: 26px 26px 8px 8px;
-}
-
-.avatar-face {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 44px;
-  height: 38px;
-  background-color: #FFE6D5;
-  border-radius: 0 0 22px 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 4px;
-  box-shadow: inset 0 -3px 4px rgba(0, 0, 0, 0.05);
-}
-
-/* Facial features (Pixel-meet-vector look) */
-.avatar-eyebrows {
-  width: 28px;
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 2px;
-}
-
-.avatar-eyebrows span {
-  width: 8px;
-  height: 2px;
-  background-color: #3E2F23;
-  border-radius: 1px;
-}
-
-.avatar-eyes {
-  width: 32px;
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 3px;
-}
-
-.avatar-eyes span {
-  width: 7px;
-  height: 7px;
-  background-color: white;
-  border-radius: 50%;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.pupil {
-  width: 4.5px;
-  height: 4.5px;
-  background-color: #1A1A1A;
-  border-radius: 50%;
-}
-
-.avatar-cheeks {
-  width: 34px;
-  display: flex;
-  justify-content: space-between;
-  position: absolute;
-  top: 15px;
-}
-
-.avatar-cheeks span {
-  width: 6px;
-  height: 4px;
-  background-color: #FF8A80;
-  border-radius: 50%;
-  opacity: 0.85;
-}
-
-.avatar-mouth {
-  width: 6px;
-  height: 3px;
-  background-color: #E91E63;
-  border-radius: 0 0 3px 3px;
-  margin-top: 2px;
-  transition: all 0.2s ease;
+  height: 100%;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
 }
 
 /* Avatar Body: Hanbok */
 .avatar-body {
-  width: 80px;
-  height: 80px;
+  width: 130px;
+  height: 100px;
   position: relative;
   z-index: 2;
   display: flex;
@@ -903,133 +792,42 @@ body {
 
 /* Jeogori (Jacket) styling */
 .jeogori-jacket {
-  width: 60px;
-  height: 26px;
+  width: 130px;
+  height: 55px;
   position: relative;
   z-index: 2;
-  border-radius: 6px 6px 0 0;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  transition: background-color 0.3s ease;
-}
-
-.jeogori-red {
-  background-color: var(--color-red-jeogori);
-  border: 1.5px solid #8B2500;
-}
-
-.jeogori-yellow {
-  background-color: #FBC02D;
-  border: 1.5px solid #F57F17;
-}
-
-.jeogori-green {
-  background-color: #388E3C;
-  border: 1.5px solid #1B5E20;
-}
-
-.collar-white {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 18px;
-  height: 6px;
-  background-color: white;
-  clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
-  border-bottom: 1px solid rgba(0,0,0,0.15);
-}
-
-.otgoreum-ribbon {
-  position: absolute;
-  top: 5px;
-  left: calc(50% + 2px);
-  width: 4px;
-  height: 22px;
-  background-color: #4A3728; /* Contrast wood ribbon tone */
-  border-radius: 1px;
-  transform: rotate(5deg);
-  box-shadow: 1px 1px 2px rgba(0,0,0,0.15);
-}
-
-.sleeve-left, .sleeve-right {
-  position: absolute;
-  top: 2px;
-  width: 14px;
-  height: 18px;
-  background-color: inherit;
-  border: inherit;
-  border-radius: 4px;
-}
-
-.sleeve-left {
-  left: -8px;
-  transform: rotate(20deg);
-  transform-origin: top right;
-}
-
-.sleeve-right {
-  right: -8px;
-  transform: rotate(-20deg);
-  transform-origin: top left;
 }
 
 /* Chima (Skirt) styling */
 .chima-skirt {
-  width: 76px;
-  height: 54px;
+  width: 130px;
+  height: 82px;
   position: relative;
   z-index: 1;
-  margin-top: -3px;
-  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
-  border-radius: 0 0 10px 10px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-  transition: background-color 0.3s ease;
+  margin-top: -30px;
 }
 
-.chima-navy {
-  background-color: var(--color-navy-chima);
-  border: 1.5px solid #0D1B2A;
+/* Show active clothing SVGs and hide others */
+.jeogori-svg, .chima-svg {
+  display: none;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
 }
 
-.chima-pink {
-  background-color: #E91E63;
-  border: 1.5px solid #AD1457;
-}
+.jeogori-red .svg-red { display: block; }
+.jeogori-yellow .svg-yellow { display: block; }
+.jeogori-green .svg-green { display: block; }
 
-.chima-gold {
-  background-color: #D4AF37;
-  border: 1.5px solid #9A7B1C;
-}
+.chima-navy .svg-navy { display: block; }
+.chima-pink .svg-pink { display: block; }
+.chima-gold .svg-gold { display: block; }
 
-/* Dangui traditional front panel */
-.dangui-panel {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 22px;
-  height: 18px;
-  background: inherit;
-  border: inherit;
-  border-top: none;
-  border-radius: 0 0 10px 10px;
-}
-
-.skirt-pattern {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background-image: linear-gradient(90deg, var(--color-gold) 20%, transparent 20%, transparent 40%, var(--color-gold) 40%, var(--color-gold) 60%, transparent 60%, transparent 80%, var(--color-gold) 80%);
-  background-size: 20px 6px;
-  opacity: 0.7;
-}
-
-/* Breathing Avatar Animation */
-@keyframes breathing {
-  0% { transform: scaleY(1); }
-  100% { transform: scaleY(0.97) translateY(2px); }
+/* Pixel-perfect breathing idle animation */
+@keyframes breathing-pixel {
+  0%, 49% { transform: translateY(0); }
+  50%, 100% { transform: translateY(2px); }
 }
 
 .avatar-shadow {
@@ -1037,11 +835,11 @@ body {
   bottom: -4px;
   left: 50%;
   transform: translateX(-50%);
-  width: 60px;
+  width: 70px;
   height: 6px;
   background-color: rgba(0, 0, 0, 0.25);
   border-radius: 50%;
-  filter: blur(2px);
+  filter: blur(1.5px);
   z-index: 1;
 }
 
@@ -1053,9 +851,9 @@ body {
   transform: translate(-50%, 0) scale(0.9);
   background: var(--color-wood-dark);
   color: white;
-  border: 1px solid var(--color-wood-accent);
+  border: 1.5px solid var(--color-wood-accent);
   padding: 4px 10px;
-  border-radius: 12px;
+  border-radius: 8px;
   font-size: 9px;
   font-weight: 700;
   white-space: nowrap;
@@ -1089,9 +887,9 @@ body {
   font-size: 8px;
   font-weight: 500;
   padding: 4px 10px;
-  border-radius: 12px;
+  border-radius: 8px;
   letter-spacing: 0.5px;
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(1px);
   pointer-events: none;
   z-index: 4;
 }

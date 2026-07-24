@@ -119,59 +119,44 @@
           <!-- Left Interactive Furniture: 주칠 나전가구 (Red Mother-of-pearl Chest) -->
           <div class="furniture-container furn-left" id="furn-chest">
             <div class="furniture-svg-wrapper">
-              <!-- SVG for Red Traditional Chest -->
-              <svg viewBox="0 0 100 120" class="furniture-svg">
-                <!-- Cabinet Body (Red Lacquered Wood) -->
-                <rect x="10" y="20" width="80" height="90" rx="4" fill="url(#red-wood-grad)" stroke="#4A1505" stroke-width="2.5"/>
-                <!-- Top Header Panel -->
-                <rect x="10" y="20" width="80" height="15" fill="#5C1000" stroke="#4A1505" stroke-width="1.5"/>
-                <!-- Cabinet Base Stand (Legs) -->
-                <path d="M12,110 L15,116 L25,116 L28,110 L72,110 L75,116 L85,116 L88,110 Z" fill="#2E0E05" stroke="#1A0702" stroke-width="1.5"/>
+              <!-- Pixel Art SVG for Red Traditional Chest -->
+              <svg viewBox="0 0 80 96" class="furniture-svg">
+                <!-- Outer Shadow/Feet -->
+                <rect x="8" y="88" width="64" height="4" fill="rgba(0,0,0,0.2)"/>
+                <!-- Cabinet Legs (wooden dark brown base) -->
+                <rect x="12" y="82" width="10" height="8" fill="#2e1a0c"/>
+                <rect x="58" y="82" width="10" height="8" fill="#2e1a0c"/>
+                <rect x="16" y="82" width="48" height="4" fill="#2e1a0c"/>
                 
-                <!-- Drawer Division Lines -->
-                <line x1="10" y1="52" x2="90" y2="52" stroke="#4A1505" stroke-width="2"/>
-                <line x1="10" y1="82" x2="90" y2="82" stroke="#4A1505" stroke-width="2"/>
-                <line x1="50" y1="52" x2="50" y2="82" stroke="#4A1505" stroke-width="1.5"/>
-
-                <!-- Mother-of-Pearl (자개) Inlays (Butterfly/Flower/Cloud Shapes) -->
-                <!-- Butterfly Top -->
-                <path d="M43,27 L47,24 L45,28 L49,29 L46,31 L42,28 Z" fill="#E0F7FA" opacity="0.95"/>
-                <path d="M57,27 L53,24 L55,28 L51,29 L54,31 L58,28 Z" fill="#E0F7FA" opacity="0.95"/>
-                <circle cx="50" cy="28" r="1.5" fill="#FFE082"/>
-
-                <!-- Left Panel Inlays (Crane/Cloud) -->
-                <path d="M20,62 C23,60 27,62 30,60 C28,64 25,66 22,66 Z" fill="#E0F7FA" opacity="0.9"/>
-                <path d="M22,72 L32,68 L28,74 Z" fill="#B2DFDB" opacity="0.95"/>
+                <!-- Main Red Lacquered Cabinet Body -->
+                <rect x="8" y="8" width="64" height="74" fill="#9e2a2b" stroke="#3f1213" stroke-width="2"/>
+                <!-- Top Cap -->
+                <rect x="6" y="4" width="68" height="6" fill="#581617" stroke="#3f1213" stroke-width="1.5"/>
                 
-                <!-- Right Panel Inlays -->
-                <path d="M78,62 C75,60 71,62 68,60 C70,64 73,66 76,66 Z" fill="#E0F7FA" opacity="0.9"/>
-                <path d="M76,72 L66,68 L70,74 Z" fill="#B2DFDB" opacity="0.95"/>
+                <!-- Drawer Divisions (Grid Lines) -->
+                <line x1="8" y1="28" x2="72" y2="28" stroke="#3f1213" stroke-width="2"/>
+                <line x1="40" y1="8" x2="40" y2="28" stroke="#3f1213" stroke-width="2"/>
+                <line x1="8" y1="54" x2="72" y2="54" stroke="#3f1213" stroke-width="2"/>
+                <line x1="40" y1="28" x2="40" y2="54" stroke="#3f1213" stroke-width="2"/>
+                
+                <!-- Mother-of-pearl (자개) Inlaid Patterns (Pixelated Flowers & Butterflies) -->
+                <rect x="18" y="16" width="4" height="4" fill="#e0f7fa" opacity="0.9"/>
+                <rect x="22" y="14" width="2" height="2" fill="#ffd54f"/>
+                <rect x="58" y="16" width="4" height="4" fill="#e0f7fa" opacity="0.9"/>
+                <rect x="56" y="14" width="2" height="2" fill="#ffd54f"/>
+                <path d="M16,36 h6 v4 h-6 z M24,34 h4 v4 h-4 z" fill="#b2dfdb" opacity="0.9"/>
+                <path d="M58,36 h6 v4 h-6 z M52,34 h4 v4 h-4 z" fill="#b2dfdb" opacity="0.9"/>
+                <path d="M20,68 h40 v6 h-40 z" fill="#e0f7fa" opacity="0.85"/>
+                <rect x="36" y="62" width="8" height="6" fill="#ffffff" opacity="0.95"/>
+                <rect x="34" y="64" width="12" height="2" fill="#ffffff" opacity="0.95"/>
 
-                <!-- Bottom Drawer Inlays (Waves and Flora) -->
-                <path d="M20,95 Q35,90 50,95 Q65,90 80,95 L80,99 Q65,95 50,99 Q35,95 20,99 Z" fill="#E0F7FA" opacity="0.8"/>
-                <circle cx="50" cy="94" r="2.5" fill="#FFF"/>
-
-                <!-- Brass Handles and Locks (Golden) -->
-                <!-- Top Center Lock -->
-                <circle cx="50" cy="28" r="4.5" fill="#FFD700" stroke="#B8860B" stroke-width="1"/>
-                <path d="M49,28 L51,28 L51,35 L49,35 Z" fill="#FFD700" stroke="#B8860B" stroke-width="0.8"/>
-                <!-- Drawer Handles (Left & Right Mid) -->
-                <circle cx="28" cy="67" r="3.5" fill="#FFD700" stroke="#B8860B" stroke-width="0.8"/>
-                <path d="M28,67 C28,71 31,71 31,67" fill="none" stroke="#B8860B" stroke-width="1.5"/>
-                <circle cx="72" cy="67" r="3.5" fill="#FFD700" stroke="#B8860B" stroke-width="0.8"/>
-                <path d="M72,67 C72,71 75,71 75,67" fill="none" stroke="#B8860B" stroke-width="1.5"/>
-                <!-- Bottom Drawer Handle -->
-                <circle cx="50" cy="96" r="3.5" fill="#FFD700" stroke="#B8860B" stroke-width="0.8"/>
-                <path d="M48,96 L52,96 L52,102 L48,102 Z" fill="#FFD700" stroke="#B8860B" stroke-width="0.8"/>
-
-                <!-- Definitions of Gradients -->
-                <defs>
-                  <linearGradient id="red-wood-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#C0392B" />
-                    <stop offset="50%" stop-color="#962D22" />
-                    <stop offset="100%" stop-color="#641E16" />
-                  </linearGradient>
-                </defs>
+                <!-- Brass Handles and Locks -->
+                <rect x="37" y="16" width="6" height="6" fill="#ffca28" stroke="#b78103" stroke-width="1"/>
+                <circle cx="40" cy="19" r="1" fill="#ffffff"/>
+                <rect x="22" y="40" width="4" height="4" fill="#ffca28"/>
+                <rect x="54" y="40" width="4" height="4" fill="#ffca28"/>
+                <rect x="37" y="48" width="6" height="8" fill="#ffca28" stroke="#b78103" stroke-width="1"/>
+                <rect x="39" y="56" width="2" height="4" fill="#ffca28"/>
               </svg>
             </div>
             <span class="furniture-label">주칠 나전가구</span>
@@ -180,52 +165,30 @@
           <!-- Right Interactive Furniture: 비색 청자 (Celadon Vase) -->
           <div class="furniture-container furn-right" id="furn-celadon">
             <div class="furniture-svg-wrapper">
-              <!-- SVG for Goryeo Celadon Vase -->
-              <svg viewBox="0 0 100 120" class="furniture-svg">
-                <!-- Celadon shadow/glow -->
-                <ellipse cx="50" cy="108" rx="20" ry="5" fill="rgba(0,0,0,0.15)"/>
-                <!-- Neck & Rim -->
-                <ellipse cx="50" cy="18" rx="10" ry="3.5" fill="#B2DFDB" stroke="#5E9687" stroke-width="1.5"/>
-                <path d="M40,18 C40,25 45,28 45,34 L55,34 C55,28 60,25 60,18 Z" fill="url(#celadon-grad)" stroke="#5E9687" stroke-width="1.5"/>
+              <!-- Pixel Art SVG for Celadon Vase and Stand -->
+              <svg viewBox="0 0 80 96" class="furniture-svg">
+                <!-- Wooden Stand -->
+                <rect x="22" y="80" width="36" height="8" rx="2" fill="#2e1a0c" stroke="#1c0f07" stroke-width="1.5"/>
+                <rect x="26" y="88" width="6" height="4" fill="#1c0f07"/>
+                <rect x="48" y="88" width="6" height="4" fill="#1c0f07"/>
+
+                <!-- Celadon Vase Body -->
+                <ellipse cx="40" cy="16" rx="10" ry="3" fill="#80cbc4" stroke="#4db6ac" stroke-width="1.5"/>
+                <rect x="34" y="16" width="12" height="12" fill="#80cbc4" stroke="#4db6ac" stroke-width="1.5"/>
+                <path d="M26,34 c-8,2 -10,12 -10,20 c0,12 8,22 14,26 h20 c6,-4 14,-14 14,-26 c0,-8 -2,-18 -10,-20 z" fill="#80cbc4" stroke="#4db6ac" stroke-width="2"/>
                 
-                <!-- Main Body (Bulbous top, tapered bottom - Maebyeong shape) -->
-                <path d="M45,34 C30,38 20,52 20,68 C20,88 34,106 42,108 L58,108 C66,106 80,88 80,68 C80,52 70,38 55,34 Z" fill="url(#celadon-grad)" stroke="#5E9687" stroke-width="1.8"/>
+                <!-- Crane & Cloud Inlaid Pattern -->
+                <rect x="36" y="42" width="6" height="4" fill="#ffffff" opacity="0.95"/>
+                <rect x="38" y="38" width="2" height="8" fill="#ffffff" opacity="0.95"/>
+                <line x1="42" y1="42" x2="46" y2="40" stroke="#37474f" stroke-width="1"/>
+                <line x1="38" y1="46" x2="34" y2="52" stroke="#37474f" stroke-width="0.8"/>
+                <rect x="24" y="32" width="8" height="2" fill="#ffffff" opacity="0.8"/>
+                <rect x="28" y="30" width="6" height="4" fill="#ffffff" opacity="0.8"/>
+                <rect x="48" y="58" width="8" height="2" fill="#ffffff" opacity="0.8"/>
+                <rect x="50" y="56" width="6" height="4" fill="#ffffff" opacity="0.8"/>
                 
-                <!-- Rim Details -->
-                <ellipse cx="50" cy="18" rx="8" ry="2" fill="#E0F2F1"/>
-
-                <!-- Inlaid White & Black Crane/Cloud Motifs (상감청자 학구름무늬) -->
-                <!-- Cloud 1 -->
-                <path d="M32,48 Q35,46 38,48 Q40,45 43,47 Q40,51 32,48 Z" fill="#FFFFFF" opacity="0.8"/>
-                <!-- Crane 1 (Flying) -->
-                <path d="M36,58 C38,58 40,57 41,55 C42,57 43,59 41,60 C38,62 37,60 36,58 Z" fill="#FFFFFF" opacity="0.9"/>
-                <line x1="41" y1="55" x2="45" y2="53" stroke="#263238" stroke-width="0.8"/> <!-- Head -->
-                <line x1="38" y1="58" x2="33" y2="64" stroke="#263238" stroke-width="0.6"/> <!-- Legs -->
-                <path d="M40,54 L44,48 L39,53 Z" fill="#FFFFFF" opacity="0.9"/> <!-- Wings -->
-
-                <!-- Cloud 2 -->
-                <path d="M60,78 Q63,76 66,78 Q68,75 71,77 Q68,81 60,78 Z" fill="#FFFFFF" opacity="0.8"/>
-                <!-- Crane 2 -->
-                <path d="M58,68 C59,66 61,66 63,67 C64,65 66,66 65,68 C63,70 61,70 58,68 Z" fill="#FFFFFF" opacity="0.9"/>
-                <line x1="63" y1="67" x2="68" y2="67" stroke="#263238" stroke-width="0.8"/>
-                <line x1="59" y1="68" x2="55" y2="72" stroke="#263238" stroke-width="0.6"/>
-                <path d="M61,66 L64,60 L60,65 Z" fill="#FFFFFF" opacity="0.9"/>
-
-                <!-- Bottom Pattern band -->
-                <path d="M42,108 Q50,105 58,108 L56,104 Q50,102 44,104 Z" fill="#4DB6AC" opacity="0.5"/>
-
-                <!-- Glossy Highlight Highlight -->
-                <path d="M25,60 C23,68 28,82 32,88" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
-
-                <!-- Definitions -->
-                <defs>
-                  <linearGradient id="celadon-grad" x1="20%" y1="0%" x2="80%" y2="100%">
-                    <stop offset="0%" stop-color="#B2DFDB" />
-                    <stop offset="40%" stop-color="#80CBC4" />
-                    <stop offset="80%" stop-color="#4DB6AC" />
-                    <stop offset="100%" stop-color="#26A69A" />
-                  </linearGradient>
-                </defs>
+                <!-- Glossy highlight lines -->
+                <path d="M22,46 c-2,6 0,14 4,18" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
               </svg>
             </div>
             <span class="furniture-label">비색 청자</span>
@@ -237,44 +200,115 @@
             <!-- Traditional Avatar Representation -->
             <div class="avatar-container" id="avatar-clickable" title="아바타를 클릭해 한복 옷을 바꿔입어 보세요!">
               <div class="avatar-inner">
-                <!-- Hair Accessories / Hairpin (비녀 & gache) -->
-                <div class="avatar-hair-deco">
-                  <div class="hair-pin-stick"></div>
-                  <div class="hair-pin-head"></div>
-                  <div class="gache-braid"></div>
+                <!-- Traditional Korean Bun & Hairpin (쪽 & 비녀) -->
+                <div class="avatar-jjok-bun">
+                  <svg viewBox="0 0 64 24" class="pixel-svg">
+                    <rect x="4" y="10" width="56" height="2" fill="#d4af37"/>
+                    <rect x="2" y="10" width="2" height="2" fill="#aa851d"/>
+                    <rect x="58" y="8" width="4" height="6" fill="#80cbc4"/>
+                    <rect x="56" y="9" width="2" height="4" fill="#d4af37"/>
+                    <rect x="24" y="4" width="16" height="16" rx="8" fill="#1a1a1a"/>
+                    <rect x="26" y="6" width="12" height="12" rx="6" fill="#2d2d2d"/>
+                    <rect x="22" y="12" width="4" height="8" fill="#c0392b"/>
+                    <rect x="23" y="12" width="2" height="8" fill="#d4af37"/>
+                  </svg>
                 </div>
 
                 <!-- Avatar Head / Hair -->
                 <div class="avatar-head">
-                  <div class="avatar-hair"></div>
-                  <div class="avatar-face">
-                    <div class="avatar-eyebrows">
-                      <span></span><span></span>
-                    </div>
-                    <div class="avatar-eyes">
-                      <span class="eye-left"><span class="pupil"></span></span>
-                      <span class="eye-right"><span class="pupil"></span></span>
-                    </div>
-                    <div class="avatar-cheeks">
-                      <span class="blush-l"></span><span class="blush-r"></span>
-                    </div>
-                    <div class="avatar-mouth"></div>
-                  </div>
+                  <svg viewBox="0 0 52 52" class="pixel-svg">
+                    <rect x="10" y="8" width="32" height="32" rx="16" fill="#1a1a1a"/>
+                    <rect x="12" y="10" width="28" height="28" rx="14" fill="#292929"/>
+                    <path d="M25,10 v22 M27,10 v22" stroke="#121212" stroke-width="1"/>
+                    <rect x="14" y="20" width="24" height="22" rx="6" fill="#ffe6d5"/>
+                    <path d="M16,40 h20 v2 h-20 z" fill="#ffd1b3"/>
+                    <rect x="18" y="27" width="3" height="3" fill="#1a1a1a"/>
+                    <rect x="19" y="27" width="1" height="1" fill="#ffffff"/>
+                    <rect x="31" y="27" width="3" height="3" fill="#1a1a1a"/>
+                    <rect x="32" y="27" width="1" height="1" fill="#ffffff"/>
+                    <rect x="17" y="24" width="5" height="1" fill="#4a3728"/>
+                    <rect x="30" y="24" width="5" height="1" fill="#4a3728"/>
+                    <rect x="16" y="32" width="4" height="2" rx="1" fill="#ff8a80" opacity="0.8"/>
+                    <rect x="32" y="32" width="4" height="2" rx="1" fill="#ff8a80" opacity="0.8"/>
+                    <rect x="25" y="35" width="2" height="1" fill="#e91e63"/>
+                    <rect x="24" y="5" width="4" height="4" fill="#c0392b" stroke="#d4af37" stroke-width="1"/>
+                    <rect x="25" y="6" width="2" height="2" fill="#ffd700"/>
+                    <circle cx="26" cy="3" r="1" fill="#ffffff"/>
+                    <circle cx="22" cy="7" r="1" fill="#ffffff"/>
+                    <circle cx="30" cy="7" r="1" fill="#ffffff"/>
+                  </svg>
                 </div>
 
                 <!-- Avatar Body / Hanbok Garments -->
                 <div class="avatar-body">
                   <!-- Jeogori (붉은 저고리 / 노란 저고리 등) -->
                   <div class="jeogori-jacket jeogori-red" id="avatar-jeogori">
-                    <div class="collar-white"></div>
-                    <div class="otgoreum-ribbon"></div>
-                    <div class="sleeve-left"></div>
-                    <div class="sleeve-right"></div>
+                    <svg viewBox="0 0 80 34" class="jeogori-svg svg-red">
+                      <path d="M4,4 h16 v16 h-8 v-6 h-8 z" fill="#c0392b"/>
+                      <path d="M60,4 h16 v10 h-8 v6 h-8 z" fill="#c0392b"/>
+                      <rect x="4" y="14" width="4" height="6" fill="#ffffff"/>
+                      <rect x="72" y="14" width="4" height="6" fill="#ffffff"/>
+                      <rect x="20" y="0" width="40" height="20" fill="#c0392b"/>
+                      <path d="M30,0 L36,12 L38,12 L32,0 Z" fill="#1b263b"/>
+                      <path d="M50,0 L44,12 L42,12 L48,0 Z" fill="#1b263b"/>
+                      <path d="M31,0 L36,10 L37,10 L32,0 Z" fill="#ffffff"/>
+                      <path d="M38,10 h4 v18 h-4 z" fill="#1b263b"/>
+                      <path d="M41,10 h4 v14 h-4 z" fill="#1b263b"/>
+                      <rect x="36" y="14" width="8" height="6" rx="2" fill="#ffe6d5"/>
+                      <line x1="38" y1="17" x2="42" y2="17" stroke="#ffd1b3" stroke-width="1"/>
+                    </svg>
+                    <svg viewBox="0 0 80 34" class="jeogori-svg svg-yellow">
+                      <path d="M4,4 h16 v16 h-8 v-6 h-8 z" fill="#fbc02d"/>
+                      <path d="M60,4 h16 v10 h-8 v6 h-8 z" fill="#fbc02d"/>
+                      <rect x="4" y="14" width="4" height="6" fill="#ffffff"/>
+                      <rect x="72" y="14" width="4" height="6" fill="#ffffff"/>
+                      <rect x="20" y="0" width="40" height="20" fill="#fbc02d"/>
+                      <path d="M30,0 L36,12 L38,12 L32,0 Z" fill="#c0392b"/>
+                      <path d="M50,0 L44,12 L42,12 L48,0 Z" fill="#c0392b"/>
+                      <path d="M31,0 L36,10 L37,10 L32,0 Z" fill="#ffffff"/>
+                      <path d="M38,10 h4 v18 h-4 z" fill="#7b1fa2"/>
+                      <path d="M41,10 h4 v14 h-4 z" fill="#7b1fa2"/>
+                      <rect x="36" y="14" width="8" height="6" rx="2" fill="#ffe6d5"/>
+                      <line x1="38" y1="17" x2="42" y2="17" stroke="#ffd1b3" stroke-width="1"/>
+                    </svg>
+                    <svg viewBox="0 0 80 34" class="jeogori-svg svg-green">
+                      <path d="M4,4 h16 v16 h-8 v-6 h-8 z" fill="#2e7d32"/>
+                      <path d="M60,4 h16 v10 h-8 v6 h-8 z" fill="#2e7d32"/>
+                      <rect x="4" y="14" width="4" height="6" fill="#ffffff"/>
+                      <rect x="72" y="14" width="4" height="6" fill="#ffffff"/>
+                      <path d="M20,0 h40 v24 q-8,10 -20,10 q-12,0 -20,-10 z" fill="#2e7d32"/>
+                      <circle cx="26" cy="6" r="3" fill="#d4af37"/>
+                      <circle cx="54" cy="6" r="3" fill="#d4af37"/>
+                      <circle cx="40" cy="14" r="4" fill="#d4af37"/>
+                      <path d="M30,0 L36,12 L38,12 L32,0 Z" fill="#c0392b"/>
+                      <path d="M50,0 L44,12 L42,12 L48,0 Z" fill="#c0392b"/>
+                      <path d="M31,0 L36,10 L37,10 L32,0 Z" fill="#ffffff"/>
+                      <path d="M38,10 h4 v18 h-4 z" fill="#c0392b"/>
+                      <path d="M41,10 h4 v14 h-4 z" fill="#c0392b"/>
+                      <rect x="36" y="18" width="8" height="6" rx="2" fill="#ffe6d5"/>
+                      <line x1="38" y1="21" x2="42" y2="21" stroke="#ffd1b3" stroke-width="1"/>
+                    </svg>
                   </div>
                   <!-- Chima (남색 치마 / 분홍 치마 등) -->
                   <div class="chima-skirt chima-navy" id="avatar-chima">
-                    <div class="dangui-panel"></div>
-                    <div class="skirt-pattern"></div>
+                    <svg viewBox="0 0 88 56" class="chima-svg svg-navy">
+                      <path d="M12,0 h64 L86,50 a4,4 0 0 1 -4,6 h-76 a4,4 0 0 1 -4,-6 z" fill="#1b263b"/>
+                      <path d="M22,0 L20,50 M32,0 L30,50 M44,0 L44,50 M56,0 L58,50 M66,0 L68,50" stroke="#0f172a" stroke-width="1.5" opacity="0.3"/>
+                      <rect x="6" y="48" width="76" height="4" fill="#d4af37"/>
+                      <path d="M10,44 h4 v2 h-4 z M20,44 h4 v2 h-4 z M30,44 h4 v2 h-4 z M40,44 h4 v2 h-4 z M50,44 h4 v2 h-4 z M60,44 h4 v2 h-4 z M70,44 h4 v2 h-4 z M80,44 h4 v2 h-4 z" fill="#d4af37"/>
+                    </svg>
+                    <svg viewBox="0 0 88 56" class="chima-svg svg-pink">
+                      <path d="M12,0 h64 L86,50 a4,4 0 0 1 -4,6 h-76 a4,4 0 0 1 -4,-6 z" fill="#e91e63"/>
+                      <path d="M22,0 L20,50 M32,0 L30,50 M44,0 L44,50 M56,0 L58,50 M66,0 L68,50" stroke="#880e4f" stroke-width="1.5" opacity="0.3"/>
+                      <rect x="6" y="48" width="76" height="4" fill="#ffffff"/>
+                      <path d="M10,44 h4 v2 h-4 z M20,44 h4 v2 h-4 z M30,44 h4 v2 h-4 z M40,44 h4 v2 h-4 z M50,44 h4 v2 h-4 z M60,44 h4 v2 h-4 z M70,44 h4 v2 h-4 z M80,44 h4 v2 h-4 z" fill="#ffffff"/>
+                    </svg>
+                    <svg viewBox="0 0 88 56" class="chima-svg svg-gold">
+                      <path d="M12,0 h64 L86,50 a4,4 0 0 1 -4,6 h-76 a4,4 0 0 1 -4,-6 z" fill="#ffd54f"/>
+                      <path d="M22,0 L20,50 M32,0 L30,50 M44,0 L44,50 M56,0 L58,50 M66,0 L68,50" stroke="#ff8f00" stroke-width="1.5" opacity="0.3"/>
+                      <rect x="6" y="48" width="76" height="4" fill="#c0392b"/>
+                      <path d="M10,44 h4 v2 h-4 z M20,44 h4 v2 h-4 z M30,44 h4 v2 h-4 z M40,44 h4 v2 h-4 z M50,44 h4 v2 h-4 z M60,44 h4 v2 h-4 z M70,44 h4 v2 h-4 z M80,44 h4 v2 h-4 z" fill="#c0392b"/>
+                    </svg>
                   </div>
                 </div>
               </div>
@@ -409,89 +443,7 @@
         </div>
       </section>
 
-      <!-- SCREEN 3: Passport (탐색 여권) - Hidden by default -->
-      <section class="screen" id="screen-passport">
-        <div class="screen-header">
-          <h2>탐색 여권 (Passport)</h2>
-          <p>획득한 한옥 유적지 스탬프와 아바타 신분을 확인해보세요.</p>
-        </div>
 
-        <div class="passport-document">
-          <div class="passport-inner-card">
-            <!-- Left Side: Identity -->
-            <div class="passport-photo-section">
-              <div class="passport-photo-frame">
-                <!-- Mini Avatar Preview -->
-                <div class="mini-avatar-preview">
-                  <div class="mini-face">👸🏻</div>
-                  <div class="mini-clothes">👘</div>
-                </div>
-              </div>
-              <div class="passport-identity-details">
-                <div class="id-row">
-                  <span class="id-lbl">성명 (Name)</span>
-                  <span class="id-val" id="pass-username">김철수</span>
-                </div>
-                <div class="id-row">
-                  <span class="id-lbl">신분 (Class)</span>
-                  <span class="id-val highlighted" id="pass-userclass">초보 방랑자</span>
-                </div>
-                <div class="id-row">
-                  <span class="id-lbl">발급처 (Issuer)</span>
-                  <span class="id-val">대한민국 (Republic of Korea)</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Divider -->
-            <div class="passport-card-divider"></div>
-
-            <!-- Right Side: Stamp Book -->
-            <div class="passport-stamps-section">
-              <h3>여행 스탬프 (Stamps)</h3>
-              <div class="stamps-grid">
-                
-                <!-- Seoul Palace Stamp -->
-                <div class="stamp-item locked" id="stamp-seoul-palace">
-                  <div class="stamp-circle">
-                    <span class="stamp-icon">🏯</span>
-                    <span class="stamp-name">서울 경복궁</span>
-                  </div>
-                  <span class="stamp-status">미발급</span>
-                </div>
-
-                <!-- Seoul Tower Stamp -->
-                <div class="stamp-item locked" id="stamp-seoul-tower">
-                  <div class="stamp-circle">
-                    <span class="stamp-icon">🗼</span>
-                    <span class="stamp-name">서울 N타워</span>
-                  </div>
-                  <span class="stamp-status">미발급</span>
-                </div>
-
-                <!-- Busan Village Stamp -->
-                <div class="stamp-item locked" id="stamp-busan-village">
-                  <div class="stamp-circle">
-                    <span class="stamp-icon">🏡</span>
-                    <span class="stamp-name">부산 감천마을</span>
-                  </div>
-                  <span class="stamp-status">미발급</span>
-                </div>
-
-                <!-- Busan Beach Stamp -->
-                <div class="stamp-item locked" id="stamp-busan-beach">
-                  <div class="stamp-circle">
-                    <span class="stamp-icon">🏖️</span>
-                    <span class="stamp-name">부산 해운대</span>
-                  </div>
-                  <span class="stamp-status">미발급</span>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- SCREEN 4: Settings (설정) - Hidden by default -->
       <section class="screen" id="screen-settings">
@@ -550,25 +502,7 @@
 
     </main>
 
-    <!-- 4. Bottom Navigation Bar (4 tabs) -->
-    <nav class="bottom-nav">
-      <button class="nav-item" data-target="screen-map">
-        <i class="fa-solid fa-map"></i>
-        <span class="nav-label">맵</span>
-      </button>
-      <button class="nav-item active" data-target="screen-myroom">
-        <i class="fa-solid fa-house"></i>
-        <span class="nav-label">내방</span>
-      </button>
-      <button class="nav-item" data-target="screen-passport">
-        <i class="fa-solid fa-passport"></i>
-        <span class="nav-label">탐색 여권</span>
-      </button>
-      <button class="nav-item" data-target="screen-settings">
-        <i class="fa-solid fa-gear"></i>
-        <span class="nav-label">설정</span>
-      </button>
-    </nav>
+
   </div>
 
   <!-- 5. Modal overlays -->
